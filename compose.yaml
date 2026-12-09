@@ -1,0 +1,5 @@
+services:
+  workbench:
+    build: .
+    ports:
+      - "127.0.0.1:${APP_PORT:-8101}:8000"

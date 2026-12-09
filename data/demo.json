@@ -1,0 +1,7 @@
+[
+  {"item_code":"RT-080","title":"Rail stop","quantity":12,"uom":"ea","revision":"A0"},
+  {"item_code":"RT-080","title":"Rail stop","quantity":15,"uom":"ea","revision":"A0"},
+  {"item_code":"CL-105","title":"Cable clamp","quantity":32,"uom":"ea","revision":"A1"},
+  {"item_code":"LB-019","title":"Label strip","quantity":"4","uom":"m","revision":"B1"},
+  {"item_code":"SH-412","title":"Shim assortment","quantity":3,"uom":"set","revision":"A0"}
+]

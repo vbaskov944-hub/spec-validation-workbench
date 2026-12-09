@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spec Validation Workbench</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script src="/assets/theme.js" defer></script>
+  <script src="/assets/app.js" defer></script>
+</head>
+<body>
+<header class="bar"><a class="brand" href="/">Spec Workbench</a><nav aria-label="Page"><a href="#results">Results</a><a href="/docs">API</a><button type="button" id="theme">Theme</button></nav></header>
+<main>
+  <header class="intro"><h1>Specification validation</h1><p>Review a bill of materials, trace issues to their source rows, and export a validation report.</p></header>
+  <section class="panel" aria-labelledby="import-title">
+    <h2 id="import-title">Import a specification</h2>
+    <form id="upload" class="controls">
+      <label class="field grow">CSV or JSON file<input type="file" id="file" accept=".csv,.json" required></label>
+      <button type="submit" class="primary">Validate file</button>
+      <button type="button" data-demo="csv">Try sample CSV</button><button type="button" data-demo="json">Try sample JSON</button>
+    </form>
+    <p id="feedback" role="status">Allowed file size: 1 MiB.</p>
+  </section>
+  <section id="results" aria-labelledby="results-title" hidden>
+    <div class="section-head"><div><h2 id="results-title">Validation results</h2><p id="filename" class="sub"></p></div><div class="controls"><button type="button" id="json">Export report JSON</button><button type="button" id="csv">Export issues CSV</button></div></div>
+    <div class="metrics" aria-label="Report totals">
+      <div class="metric"><span>Rows checked</span><strong id="total">0</strong></div>
+      <div class="metric good"><span>Accepted</span><strong id="valid">0</strong></div>
+      <div class="metric warn"><span>Rejected</span><strong id="invalid">0</strong></div>
+    </div>
+    <section class="panel">
+      <h2>Accepted records</h2>
+      <div class="controls"><label class="field grow">Filter by code, title, unit or revision<input id="filter" type="search" placeholder="Search records"></label><label class="field">Sort by<select id="sort"><option value="row">Source row</option><option value="item_code">Item code</option><option value="title">Title</option><option value="quantity">Quantity</option><option value="revision">Revision</option></select></label><button id="order" type="button" aria-label="Toggle sort order">Ascending</button></div>
+      <p class="sub" id="table-status" role="status"></p>
+      <div class="table-wrap" tabindex="0" aria-label="Accepted records table"><table>
+        <thead><tr><th>Row</th><th>Item code</th><th>Title</th><th>Quantity</th><th>Unit</th><th>Revision</th></tr></thead><tbody id="accepted"></tbody>
+      </table></div>
+    </section>
+    <section class="panel">
+      <h2>Validation issues</h2><p class="sub" id="issue-status"></p>
+      <div class="table-wrap" tabindex="0" aria-label="Validation issues table"><table>
+        <thead><tr><th>Row</th><th>Field</th><th>Reason</th></tr></thead><tbody id="issues"></tbody>
+      </table></div>
+    </section>
+  </section>
+</main>
+</body></html>
